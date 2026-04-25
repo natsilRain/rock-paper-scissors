@@ -21,7 +21,7 @@ function getHumanChoice () {
     let humanChoice;
 
     // Prompt the human for input
-    humanChoice = prompt("You're playing Rock Paper Scissors against your browser! What is your choice?");
+    humanChoice = prompt("You're playing Rock Paper Scissors against your computer! What's your choice?");
 
     // Convert human's choice to lowercase for ease of validation
     humanChoice = humanChoice.toLowerCase();
@@ -29,4 +29,26 @@ function getHumanChoice () {
     return humanChoice;
 }
 
-console.log(getHumanChoice());
+function playRound (humanChoice, computerChoice) {
+    if (humanChoice == computerChoice) {
+        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. It's a tie!`);
+    } else if (humanChoice == "rock" && computerChoice == "scissors") {
+        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`);
+        humanScore++;
+    } else if (humanChoice == "paper" && computerChoice == "rock") {
+        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`);
+        humanScore++;
+    } else if (humanChoice == "scissors" && computerChoice == "paper") {
+        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`);
+        humanScore++;
+    } else {
+        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You Lose!`);
+        computerScore++;
+    }
+}
+
+// Initialize variables to keep track of game score
+let humanScore = 0;
+let computerScore = 0;
+
+playRound(getHumanChoice(), getComputerChoice());
