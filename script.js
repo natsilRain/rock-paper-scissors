@@ -36,6 +36,7 @@ function playGame () {
     let computerScore = 0;
 
     function playRound (humanChoice, computerChoice) {
+        // if - else block to calculate whether the human or the computer wins
         if (humanChoice == computerChoice) {
             console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. It's a tie!`);
         } else if (humanChoice == "rock" && computerChoice == "scissors") {
