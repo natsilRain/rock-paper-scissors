@@ -33,22 +33,42 @@ function getComputerChoice () {
 let humanScore = 0;
 let computerScore = 0;
 
+const feedback = document.querySelector(".feedback");
+let infoText;
+
+const score = document.createElement("p");
+
 function playRound (event, humanChoice, computerChoice) {
     // if - else block to calculate whether the human or the computer wins
     if (humanChoice == computerChoice) {
-        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. It's a tie!`);
+        infoText = document.createElement("p");
+        infoText.textContent = `You chose: ${humanChoice}, Your computer chose: ${computerChoice}. It's a tie!`;
+        feedback.appendChild(infoText);
+        score.textContent = `Your Score: ${humanScore} | Computer Score: ${computerScore}`
     } else if (humanChoice == "rock" && computerChoice == "scissors") {
-        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`);
+        infoText = document.createElement("p");
+        infoText.textContent = `You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`;
+        feedback.appendChild(infoText);
         humanScore++;
+        score.textContent = `Your Score: ${humanScore} | Computer Score: ${computerScore}`
     } else if (humanChoice == "paper" && computerChoice == "rock") {
-        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`);
+        infoText = document.createElement("p");
+        infoText.textContent = `You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`;
+        feedback.appendChild(infoText);
         humanScore++;
+        score.textContent = `Your Score: ${humanScore} | Computer Score: ${computerScore}`
     } else if (humanChoice == "scissors" && computerChoice == "paper") {
-        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`);
+        infoText = document.createElement("p");
+        infoText.textContent = `You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You win!`;
+        feedback.appendChild(infoText);
         humanScore++;
+        score.textContent = `Your Score: ${humanScore} | Computer Score: ${computerScore}`
     } else {
-        console.log(`You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You Lose!`);
+        infoText = document.createElement("p");
+        infoText.textContent = `You chose: ${humanChoice}, Your computer chose: ${computerChoice}. You Lose!`;
+        feedback.appendChild(infoText);
         computerScore++;
+        score.textContent = `Your Score: ${humanScore} | Computer Score: ${computerScore}`
     }
 }
 
@@ -63,6 +83,4 @@ rockButton.addEventListener("click", (event) => playRound(event, "rock", getComp
 paperButton.addEventListener("click", (event) => playRound(event, "paper", getComputerChoice()));
 scissorsButton.addEventListener("click", (event) => playRound(event, "scissors", getComputerChoice()));
 
-// Log the game score to the console
-console.log(`Your Score: ${humanScore}`);
-console.log(`Computer Score: ${computerScore}`);
+feedback.insertBefore(score, infoText);
