@@ -39,6 +39,15 @@ let infoText;
 const score = document.createElement("p");
 
 function playRound (event, humanChoice, computerChoice) {
+
+    if (humanScore == 5) {
+        alert("Congratulations! You Win!");
+        return;
+    } else if (computerScore == 5) {
+        alert("Your computer wins! Better luck next time!");
+        return;
+    }
+
     // if - else block to calculate whether the human or the computer wins
     if (humanChoice == computerChoice) {
         infoText = document.createElement("p");
